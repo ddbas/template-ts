@@ -5,16 +5,18 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
-    "lint": "turbo run lint:biome",
-    "lint:fix": "turbo run lint:biome:fix",
+    "lint": "turbo run lint:biome lint:openspec",
+    "lint:fix": "turbo run lint:biome:fix lint:openspec:fix",
     "lint:biome": "biome check .",
     "lint:biome:fix": "biome check . --write",
+    "lint:openspec": "openspec validate --all --no-interactive",
     "test": "turbo run test",
-    "verify": "turbo run build lint:biome test",
-    "verify:fix": "turbo run build lint:biome:fix test"
+    "verify": "turbo run build lint:biome lint:openspec test",
+    "verify:fix": "turbo run build lint:biome:fix lint:openspec test"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
+    "@fission-ai/openspec": "^2.3.0",
     "turbo": "^2.11.13"
   },
   "devEngines": {
@@ -23,10 +25,5 @@
       "version": "12.23.0",
       "onFail": "warn"
     }
-  },
-  "dependencies": {
-    "rslib": "^0.0.10",
-    "typescript": "^7.0.2",
-    "vitest": "^5.1.2"
   }
 }

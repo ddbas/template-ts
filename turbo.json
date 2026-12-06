@@ -13,6 +13,9 @@
     "//#lint:biome:fix": {
       "cache": false
     },
+    "//#lint:openspec": {
+      "inputs": ["openspec/**"]
+    },
     "test": {
       "dependsOn": ["transit"]
     },
