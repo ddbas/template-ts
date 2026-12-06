@@ -1,0 +1,57 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+[tools]
+lefthook = "latest"
+pnpm = "latest"
+node = "latest"
+"npm:@colbymchenry/codegraph" = "latest"
+
+[tasks.build]
+description = "Build all packages"
+run = "mise exec -- pnpm run build"
+
+[tasks.dev]
+description = "Run all packages in development mode"
+run = "mise exec -- pnpm run dev"
+
+[tasks.install]
+description = "Install npm dependencies"
+run = "mise exec -- pnpm install"
+
+[tasks.lint]
+description = "Lint all packages"
+run = '''
+#!/usr/bin/env bash
+if [ "${usage_fix:-false}" = "true" ]; then
+  mise exec -- pnpm run lint:fix
+else
+  mise exec -- pnpm run lint
+fi
+'''
+usage = '''
+flag "--fix" help="Automatically fix linting errors"
+'''
+
+[tasks.test]
+description = "Test all packages"
+run = "mise exec -- pnpm run test"
+
+[tasks.verify]
+description = "Run all verifications on all packages"
+run = '''
+#!/usr/bin/env bash
+if [ "${usage_fix:-false}" = "true" ]; then
+  mise exec -- pnpm run verify:fix
+else
+  mise exec -- pnpm run verify
+fi
+'''
+usage = '''
+flag "--fix" help="Automatically fix fixable verification errors"
+'''
+
+[settings]
+lockfile = true
+
+[hooks]
+enter = "mise exec -- lefthook install"

@@ -1,0 +1,32 @@
+{
+  "name": "template-ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint:biome",
+    "lint:fix": "turbo run lint:biome:fix",
+    "lint:biome": "biome check .",
+    "lint:biome:fix": "biome check . --write",
+    "test": "turbo run test",
+    "verify": "turbo run build lint:biome test",
+    "verify:fix": "turbo run build lint:biome:fix test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "turbo": "^2.11.13"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.23.0",
+      "onFail": "warn"
+    }
+  },
+  "dependencies": {
+    "rslib": "^0.0.10",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,10 @@
+post-checkout:
+  parallel: true
+  jobs:
+    - name: codegraph
+      run: mise exec -- codegraph init
+pre-commit:
+  jobs:
+    - name: verify
+      run: mise run verify --fix
+      stage_fixed: true
